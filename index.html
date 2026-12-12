@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BrewBoard ZeroQueue - a fast campus canteen ordering and pickup system.">
+<title>BrewBoard | ZeroQueue Canteen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+ <div class="brand"><div class="logo">☕</div><div>brewboard<small>ZEROQUEUE CANTEEN</small></div></div>
+ <div class="navlinks"><button class="active" onclick="scrollToId('menu')">Menu</button><button onclick="scrollToId('pickup')">Pickup board</button><button onclick="scrollToId('staff')">Staff console</button></div>
+ <button class="cartpill" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+</nav></header>
+<section class="hero"><div class="hero-card"><div><div class="eyebrow">Campus food, minus the queue</div><h1>Good food.<br>Zero waiting.</h1><p>Tap your favourites, pay in seconds and collect when your token is ready. Your next class won't have to wait.</p><div class="hero-stats"><div><b>20+</b>canteen favourites</div><div><b>30 sec</b>quick ordering</div><div><b>Live</b>pickup updates</div></div></div><div class="hero-art">🥪 🧋</div></div></section>
+<main class="main">
+<section id="menu"><div class="section-head"><div><h2>What are you craving?</h2><p>Fresh favourites from your campus canteen.</p></div><input id="search" class="search" placeholder="Search food or drinks..." oninput="renderMenu()"></div>
+<div class="categories" id="categories"></div><div class="menu-grid" id="menuGrid"></div></section>
+<div class="below-grid">
+<section class="panel" id="pickup"><h3>📺 Live pickup board</h3><div class="muted">Keep an eye on your order. This board updates when staff change an order status.</div><div class="token-columns"><div class="token-col"><h4>🟠 Now preparing</h4><div id="preparingTokens"></div></div><div class="token-col ready"><h4>🟢 Ready for pickup</h4><div id="readyTokens"></div></div></div><div class="tools"><button class="toolbtn" onclick="announceReady()">🔊 Announce ready tokens</button><button class="toolbtn" onclick="renderBoard()">↻ Refresh board</button></div></section>
+<section class="panel" id="staff"><h3>👩‍🍳 Kitchen / KOT console</h3><div class="muted">Staff can move paid orders from Preparing to Ready with one tap.</div><div id="staffOrders" class="staff-list"></div><div class="notice">Demo mode: payments are simulated. No real money is collected. Orders are stored in this browser.</div></section>
+</div>
+<div class="below-grid">
+<section class="panel"><h3>🕒 Lunch rush pre-booking</h3><div class="muted">Choose a pickup time for your lunch break.</div><div class="field"><label>Pickup slot</label><select id="slot"><option>12:30 PM</option><option>12:45 PM</option><option>1:00 PM</option><option>1:15 PM</option><option>1:30 PM</option></select></div><button class="toolbtn" onclick="bookSlot()">Reserve a lunch slot</button><p id="bookingMsg" class="muted"></p></section>
+<section class="panel"><h3>💳 Student wallet</h3><div class="muted">A sample campus ID wallet for quick tap-to-pay demos.</div><div class="wallet"><div><small>BREWBOARD CAMPUS WALLET</small><div>Available balance</div></div><strong id="walletBalance">₹250</strong></div><div class="tools"><button class="toolbtn" onclick="topUp()">＋ Add ₹100 demo credit</button><button class="toolbtn" onclick="openCart()">Use wallet at checkout</button></div></section>
+</div>
+</main><footer class="footer">BrewBoard · ZeroQueue Canteen Hack · Built for faster campus breaks</footer>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<script src="script.js"></script></body></html>
